@@ -1,6 +1,14 @@
+<<<<<<< HEAD
 ﻿.vs/
+=======
+.vs/
+>>>>>>> a3d90de9db84e29684bc501b65305c671c42073c
 bin/
 obj/
 packages/
 *.user
+<<<<<<< HEAD
 *.suo
+=======
+*.suo
+>>>>>>> a3d90de9db84e29684bc501b65305c671c42073c
