@@ -1,0 +1,664 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="MUNDIAL2Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Ativos">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AtivoNS" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="NomeAtivo" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="DepartamentoLocalizacaoId" Type="bigint" Nullable="false" />
+          <Property Name="EmpregadoId" Type="bigint" Nullable="false" />
+          <Property Name="GrupoAtivoId" Type="bigint" Nullable="false" />
+          <Property Name="Descricao" Type="nvarchar" MaxLength="2000" Nullable="false" />
+          <Property Name="DataGarantia" Type="date" />
+        </EntityType>
+        <EntityType Name="DepartamentoLocalizacao">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DepartamentoId" Type="bigint" Nullable="false" />
+          <Property Name="LocalizacaoId" Type="bigint" Nullable="false" />
+          <Property Name="DataInicio" Type="date" Nullable="false" />
+          <Property Name="DataTermino" Type="date" />
+        </EntityType>
+        <EntityType Name="Departamentos">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nome" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Empregados">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PrimeiroNome" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SobreNome" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Telefone" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="isAdmin" Type="bit" />
+          <Property Name="Usuario" Type="nvarchar" MaxLength="50" />
+          <Property Name="Senha" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="GruposAtivo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nome" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Localizacoes">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nome" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ManutencoesEmergencia">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AtivoId" Type="bigint" Nullable="false" />
+          <Property Name="PrioridadeId" Type="bigint" Nullable="false" />
+          <Property Name="DescricaoEmergencia" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="OutrasConsideracoes" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="MEDataInforme" Type="date" Nullable="false" />
+          <Property Name="MEDataInicio" Type="date" />
+          <Property Name="MEDataTermino" Type="date" />
+          <Property Name="MENotaTecnica" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Pecas">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nome" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="VidaUtil" Type="bigint" />
+        </EntityType>
+        <EntityType Name="PecasAlteradas">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ManuntecaoEmergenciaId" Type="bigint" Nullable="false" />
+          <Property Name="PecaId" Type="bigint" Nullable="false" />
+          <Property Name="Quantidade" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Prioridades">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nome" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Ativos_DepartamentoLocalizacao">
+          <End Role="DepartamentoLocalizacao" Type="Self.DepartamentoLocalizacao" Multiplicity="1" />
+          <End Role="Ativos" Type="Self.Ativos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DepartamentoLocalizacao">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Ativos">
+              <PropertyRef Name="DepartamentoLocalizacaoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ativos_Empregados">
+          <End Role="Empregados" Type="Self.Empregados" Multiplicity="1" />
+          <End Role="Ativos" Type="Self.Ativos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empregados">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Ativos">
+              <PropertyRef Name="EmpregadoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ativos_GruposAtivos">
+          <End Role="GruposAtivo" Type="Self.GruposAtivo" Multiplicity="1" />
+          <End Role="Ativos" Type="Self.Ativos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GruposAtivo">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Ativos">
+              <PropertyRef Name="GrupoAtivoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DepartamentoLocalizacao_Departamentos">
+          <End Role="Departamentos" Type="Self.Departamentos" Multiplicity="1" />
+          <End Role="DepartamentoLocalizacao" Type="Self.DepartamentoLocalizacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Departamentos">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DepartamentoLocalizacao">
+              <PropertyRef Name="DepartamentoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DepartamentoLocalizacao_Localizacoes">
+          <End Role="Localizacoes" Type="Self.Localizacoes" Multiplicity="1" />
+          <End Role="DepartamentoLocalizacao" Type="Self.DepartamentoLocalizacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Localizacoes">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DepartamentoLocalizacao">
+              <PropertyRef Name="LocalizacaoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ManutencaoEmergencia_Prioridades">
+          <End Role="Prioridades" Type="Self.Prioridades" Multiplicity="1" />
+          <End Role="ManutencoesEmergencia" Type="Self.ManutencoesEmergencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Prioridades">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ManutencoesEmergencia">
+              <PropertyRef Name="PrioridadeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ManutencoesEmergencia_Ativos">
+          <End Role="Ativos" Type="Self.Ativos" Multiplicity="1" />
+          <End Role="ManutencoesEmergencia" Type="Self.ManutencoesEmergencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ativos">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ManutencoesEmergencia">
+              <PropertyRef Name="AtivoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PecasAlteradas_ManutencoesEmergencia">
+          <End Role="ManutencoesEmergencia" Type="Self.ManutencoesEmergencia" Multiplicity="1" />
+          <End Role="PecasAlteradas" Type="Self.PecasAlteradas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ManutencoesEmergencia">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PecasAlteradas">
+              <PropertyRef Name="ManuntecaoEmergenciaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PecasAlteradas_Pecas">
+          <End Role="Pecas" Type="Self.Pecas" Multiplicity="1" />
+          <End Role="PecasAlteradas" Type="Self.PecasAlteradas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pecas">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PecasAlteradas">
+              <PropertyRef Name="PecaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MUNDIAL2ModelStoreContainer">
+          <EntitySet Name="Ativos" EntityType="Self.Ativos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DepartamentoLocalizacao" EntityType="Self.DepartamentoLocalizacao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Departamentos" EntityType="Self.Departamentos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Empregados" EntityType="Self.Empregados" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GruposAtivo" EntityType="Self.GruposAtivo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Localizacoes" EntityType="Self.Localizacoes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ManutencoesEmergencia" EntityType="Self.ManutencoesEmergencia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pecas" EntityType="Self.Pecas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PecasAlteradas" EntityType="Self.PecasAlteradas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Prioridades" EntityType="Self.Prioridades" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Ativos_DepartamentoLocalizacao" Association="Self.FK_Ativos_DepartamentoLocalizacao">
+            <End Role="DepartamentoLocalizacao" EntitySet="DepartamentoLocalizacao" />
+            <End Role="Ativos" EntitySet="Ativos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ativos_Empregados" Association="Self.FK_Ativos_Empregados">
+            <End Role="Empregados" EntitySet="Empregados" />
+            <End Role="Ativos" EntitySet="Ativos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ativos_GruposAtivos" Association="Self.FK_Ativos_GruposAtivos">
+            <End Role="GruposAtivo" EntitySet="GruposAtivo" />
+            <End Role="Ativos" EntitySet="Ativos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DepartamentoLocalizacao_Departamentos" Association="Self.FK_DepartamentoLocalizacao_Departamentos">
+            <End Role="Departamentos" EntitySet="Departamentos" />
+            <End Role="DepartamentoLocalizacao" EntitySet="DepartamentoLocalizacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DepartamentoLocalizacao_Localizacoes" Association="Self.FK_DepartamentoLocalizacao_Localizacoes">
+            <End Role="Localizacoes" EntitySet="Localizacoes" />
+            <End Role="DepartamentoLocalizacao" EntitySet="DepartamentoLocalizacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ManutencaoEmergencia_Prioridades" Association="Self.FK_ManutencaoEmergencia_Prioridades">
+            <End Role="Prioridades" EntitySet="Prioridades" />
+            <End Role="ManutencoesEmergencia" EntitySet="ManutencoesEmergencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ManutencoesEmergencia_Ativos" Association="Self.FK_ManutencoesEmergencia_Ativos">
+            <End Role="Ativos" EntitySet="Ativos" />
+            <End Role="ManutencoesEmergencia" EntitySet="ManutencoesEmergencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PecasAlteradas_ManutencoesEmergencia" Association="Self.FK_PecasAlteradas_ManutencoesEmergencia">
+            <End Role="ManutencoesEmergencia" EntitySet="ManutencoesEmergencia" />
+            <End Role="PecasAlteradas" EntitySet="PecasAlteradas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PecasAlteradas_Pecas" Association="Self.FK_PecasAlteradas_Pecas">
+            <End Role="Pecas" EntitySet="Pecas" />
+            <End Role="PecasAlteradas" EntitySet="PecasAlteradas" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MUNDIAL2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Ativos">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AtivoNS" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NomeAtivo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DepartamentoLocalizacaoId" Type="Int64" Nullable="false" />
+          <Property Name="EmpregadoId" Type="Int64" Nullable="false" />
+          <Property Name="GrupoAtivoId" Type="Int64" Nullable="false" />
+          <Property Name="Descricao" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DataGarantia" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="DepartamentoLocalizacao" Relationship="Self.FK_Ativos_DepartamentoLocalizacao" FromRole="Ativos" ToRole="DepartamentoLocalizacao" />
+          <NavigationProperty Name="Empregados" Relationship="Self.FK_Ativos_Empregados" FromRole="Ativos" ToRole="Empregados" />
+          <NavigationProperty Name="GruposAtivo" Relationship="Self.FK_Ativos_GruposAtivos" FromRole="Ativos" ToRole="GruposAtivo" />
+          <NavigationProperty Name="ManutencoesEmergencia" Relationship="Self.FK_ManutencoesEmergencia_Ativos" FromRole="Ativos" ToRole="ManutencoesEmergencia" />
+        </EntityType>
+        <EntityType Name="DepartamentoLocalizacao">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DepartamentoId" Type="Int64" Nullable="false" />
+          <Property Name="LocalizacaoId" Type="Int64" Nullable="false" />
+          <Property Name="DataInicio" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DataTermino" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Ativos" Relationship="Self.FK_Ativos_DepartamentoLocalizacao" FromRole="DepartamentoLocalizacao" ToRole="Ativos" />
+          <NavigationProperty Name="Departamentos" Relationship="Self.FK_DepartamentoLocalizacao_Departamentos" FromRole="DepartamentoLocalizacao" ToRole="Departamentos" />
+          <NavigationProperty Name="Localizacoes" Relationship="Self.FK_DepartamentoLocalizacao_Localizacoes" FromRole="DepartamentoLocalizacao" ToRole="Localizacoes" />
+        </EntityType>
+        <EntityType Name="Departamentos">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="DepartamentoLocalizacao" Relationship="Self.FK_DepartamentoLocalizacao_Departamentos" FromRole="Departamentos" ToRole="DepartamentoLocalizacao" />
+        </EntityType>
+        <EntityType Name="Empregados">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PrimeiroNome" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SobreNome" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Telefone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="isAdmin" Type="Boolean" />
+          <Property Name="Usuario" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Senha" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Ativos" Relationship="Self.FK_Ativos_Empregados" FromRole="Empregados" ToRole="Ativos" />
+        </EntityType>
+        <EntityType Name="GruposAtivo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nome" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Ativos" Relationship="Self.FK_Ativos_GruposAtivos" FromRole="GruposAtivo" ToRole="Ativos" />
+        </EntityType>
+        <EntityType Name="Localizacoes">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="DepartamentoLocalizacao" Relationship="Self.FK_DepartamentoLocalizacao_Localizacoes" FromRole="Localizacoes" ToRole="DepartamentoLocalizacao" />
+        </EntityType>
+        <EntityType Name="ManutencoesEmergencia">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AtivoId" Type="Int64" Nullable="false" />
+          <Property Name="PrioridadeId" Type="Int64" Nullable="false" />
+          <Property Name="DescricaoEmergencia" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="OutrasConsideracoes" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MEDataInforme" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="MEDataInicio" Type="DateTime" Precision="0" />
+          <Property Name="MEDataTermino" Type="DateTime" Precision="0" />
+          <Property Name="MENotaTecnica" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Ativos" Relationship="Self.FK_ManutencoesEmergencia_Ativos" FromRole="ManutencoesEmergencia" ToRole="Ativos" />
+          <NavigationProperty Name="Prioridades" Relationship="Self.FK_ManutencaoEmergencia_Prioridades" FromRole="ManutencoesEmergencia" ToRole="Prioridades" />
+          <NavigationProperty Name="PecasAlteradas" Relationship="Self.FK_PecasAlteradas_ManutencoesEmergencia" FromRole="ManutencoesEmergencia" ToRole="PecasAlteradas" />
+        </EntityType>
+        <EntityType Name="Pecas">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nome" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="VidaUtil" Type="Int64" />
+          <NavigationProperty Name="PecasAlteradas" Relationship="Self.FK_PecasAlteradas_Pecas" FromRole="Pecas" ToRole="PecasAlteradas" />
+        </EntityType>
+        <EntityType Name="PecasAlteradas">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ManuntecaoEmergenciaId" Type="Int64" Nullable="false" />
+          <Property Name="PecaId" Type="Int64" Nullable="false" />
+          <Property Name="Quantidade" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="ManutencoesEmergencia" Relationship="Self.FK_PecasAlteradas_ManutencoesEmergencia" FromRole="PecasAlteradas" ToRole="ManutencoesEmergencia" />
+          <NavigationProperty Name="Pecas" Relationship="Self.FK_PecasAlteradas_Pecas" FromRole="PecasAlteradas" ToRole="Pecas" />
+        </EntityType>
+        <EntityType Name="Prioridades">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nome" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="ManutencoesEmergencia" Relationship="Self.FK_ManutencaoEmergencia_Prioridades" FromRole="Prioridades" ToRole="ManutencoesEmergencia" />
+        </EntityType>
+        <Association Name="FK_Ativos_DepartamentoLocalizacao">
+          <End Role="DepartamentoLocalizacao" Type="Self.DepartamentoLocalizacao" Multiplicity="1" />
+          <End Role="Ativos" Type="Self.Ativos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DepartamentoLocalizacao">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Ativos">
+              <PropertyRef Name="DepartamentoLocalizacaoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ativos_Empregados">
+          <End Role="Empregados" Type="Self.Empregados" Multiplicity="1" />
+          <End Role="Ativos" Type="Self.Ativos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empregados">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Ativos">
+              <PropertyRef Name="EmpregadoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ativos_GruposAtivos">
+          <End Role="GruposAtivo" Type="Self.GruposAtivo" Multiplicity="1" />
+          <End Role="Ativos" Type="Self.Ativos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GruposAtivo">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Ativos">
+              <PropertyRef Name="GrupoAtivoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ManutencoesEmergencia_Ativos">
+          <End Role="Ativos" Type="Self.Ativos" Multiplicity="1" />
+          <End Role="ManutencoesEmergencia" Type="Self.ManutencoesEmergencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ativos">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ManutencoesEmergencia">
+              <PropertyRef Name="AtivoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DepartamentoLocalizacao_Departamentos">
+          <End Role="Departamentos" Type="Self.Departamentos" Multiplicity="1" />
+          <End Role="DepartamentoLocalizacao" Type="Self.DepartamentoLocalizacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Departamentos">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DepartamentoLocalizacao">
+              <PropertyRef Name="DepartamentoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DepartamentoLocalizacao_Localizacoes">
+          <End Role="Localizacoes" Type="Self.Localizacoes" Multiplicity="1" />
+          <End Role="DepartamentoLocalizacao" Type="Self.DepartamentoLocalizacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Localizacoes">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DepartamentoLocalizacao">
+              <PropertyRef Name="LocalizacaoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ManutencaoEmergencia_Prioridades">
+          <End Role="Prioridades" Type="Self.Prioridades" Multiplicity="1" />
+          <End Role="ManutencoesEmergencia" Type="Self.ManutencoesEmergencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Prioridades">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ManutencoesEmergencia">
+              <PropertyRef Name="PrioridadeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PecasAlteradas_ManutencoesEmergencia">
+          <End Role="ManutencoesEmergencia" Type="Self.ManutencoesEmergencia" Multiplicity="1" />
+          <End Role="PecasAlteradas" Type="Self.PecasAlteradas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ManutencoesEmergencia">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PecasAlteradas">
+              <PropertyRef Name="ManuntecaoEmergenciaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PecasAlteradas_Pecas">
+          <End Role="Pecas" Type="Self.Pecas" Multiplicity="1" />
+          <End Role="PecasAlteradas" Type="Self.PecasAlteradas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pecas">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PecasAlteradas">
+              <PropertyRef Name="PecaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MUNDIAL2Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Ativos" EntityType="Self.Ativos" />
+          <EntitySet Name="DepartamentoLocalizacao" EntityType="Self.DepartamentoLocalizacao" />
+          <EntitySet Name="Departamentos" EntityType="Self.Departamentos" />
+          <EntitySet Name="Empregados" EntityType="Self.Empregados" />
+          <EntitySet Name="GruposAtivo" EntityType="Self.GruposAtivo" />
+          <EntitySet Name="Localizacoes" EntityType="Self.Localizacoes" />
+          <EntitySet Name="ManutencoesEmergencia" EntityType="Self.ManutencoesEmergencia" />
+          <EntitySet Name="Pecas" EntityType="Self.Pecas" />
+          <EntitySet Name="PecasAlteradas" EntityType="Self.PecasAlteradas" />
+          <EntitySet Name="Prioridades" EntityType="Self.Prioridades" />
+          <AssociationSet Name="FK_Ativos_DepartamentoLocalizacao" Association="Self.FK_Ativos_DepartamentoLocalizacao">
+            <End Role="DepartamentoLocalizacao" EntitySet="DepartamentoLocalizacao" />
+            <End Role="Ativos" EntitySet="Ativos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ativos_Empregados" Association="Self.FK_Ativos_Empregados">
+            <End Role="Empregados" EntitySet="Empregados" />
+            <End Role="Ativos" EntitySet="Ativos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ativos_GruposAtivos" Association="Self.FK_Ativos_GruposAtivos">
+            <End Role="GruposAtivo" EntitySet="GruposAtivo" />
+            <End Role="Ativos" EntitySet="Ativos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ManutencoesEmergencia_Ativos" Association="Self.FK_ManutencoesEmergencia_Ativos">
+            <End Role="Ativos" EntitySet="Ativos" />
+            <End Role="ManutencoesEmergencia" EntitySet="ManutencoesEmergencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DepartamentoLocalizacao_Departamentos" Association="Self.FK_DepartamentoLocalizacao_Departamentos">
+            <End Role="Departamentos" EntitySet="Departamentos" />
+            <End Role="DepartamentoLocalizacao" EntitySet="DepartamentoLocalizacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DepartamentoLocalizacao_Localizacoes" Association="Self.FK_DepartamentoLocalizacao_Localizacoes">
+            <End Role="Localizacoes" EntitySet="Localizacoes" />
+            <End Role="DepartamentoLocalizacao" EntitySet="DepartamentoLocalizacao" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ManutencaoEmergencia_Prioridades" Association="Self.FK_ManutencaoEmergencia_Prioridades">
+            <End Role="Prioridades" EntitySet="Prioridades" />
+            <End Role="ManutencoesEmergencia" EntitySet="ManutencoesEmergencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PecasAlteradas_ManutencoesEmergencia" Association="Self.FK_PecasAlteradas_ManutencoesEmergencia">
+            <End Role="ManutencoesEmergencia" EntitySet="ManutencoesEmergencia" />
+            <End Role="PecasAlteradas" EntitySet="PecasAlteradas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PecasAlteradas_Pecas" Association="Self.FK_PecasAlteradas_Pecas">
+            <End Role="Pecas" EntitySet="Pecas" />
+            <End Role="PecasAlteradas" EntitySet="PecasAlteradas" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MUNDIAL2ModelStoreContainer" CdmEntityContainer="MUNDIAL2Entities">
+          <EntitySetMapping Name="Ativos">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.Ativos">
+              <MappingFragment StoreEntitySet="Ativos">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="AtivoNS" ColumnName="AtivoNS" />
+                <ScalarProperty Name="NomeAtivo" ColumnName="NomeAtivo" />
+                <ScalarProperty Name="DepartamentoLocalizacaoId" ColumnName="DepartamentoLocalizacaoId" />
+                <ScalarProperty Name="EmpregadoId" ColumnName="EmpregadoId" />
+                <ScalarProperty Name="GrupoAtivoId" ColumnName="GrupoAtivoId" />
+                <ScalarProperty Name="Descricao" ColumnName="Descricao" />
+                <ScalarProperty Name="DataGarantia" ColumnName="DataGarantia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DepartamentoLocalizacao">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.DepartamentoLocalizacao">
+              <MappingFragment StoreEntitySet="DepartamentoLocalizacao">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="DepartamentoId" ColumnName="DepartamentoId" />
+                <ScalarProperty Name="LocalizacaoId" ColumnName="LocalizacaoId" />
+                <ScalarProperty Name="DataInicio" ColumnName="DataInicio" />
+                <ScalarProperty Name="DataTermino" ColumnName="DataTermino" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Departamentos">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.Departamentos">
+              <MappingFragment StoreEntitySet="Departamentos">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Empregados">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.Empregados">
+              <MappingFragment StoreEntitySet="Empregados">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="PrimeiroNome" ColumnName="PrimeiroNome" />
+                <ScalarProperty Name="SobreNome" ColumnName="SobreNome" />
+                <ScalarProperty Name="Telefone" ColumnName="Telefone" />
+                <ScalarProperty Name="isAdmin" ColumnName="isAdmin" />
+                <ScalarProperty Name="Usuario" ColumnName="Usuario" />
+                <ScalarProperty Name="Senha" ColumnName="Senha" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GruposAtivo">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.GruposAtivo">
+              <MappingFragment StoreEntitySet="GruposAtivo">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Localizacoes">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.Localizacoes">
+              <MappingFragment StoreEntitySet="Localizacoes">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ManutencoesEmergencia">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.ManutencoesEmergencia">
+              <MappingFragment StoreEntitySet="ManutencoesEmergencia">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="AtivoId" ColumnName="AtivoId" />
+                <ScalarProperty Name="PrioridadeId" ColumnName="PrioridadeId" />
+                <ScalarProperty Name="DescricaoEmergencia" ColumnName="DescricaoEmergencia" />
+                <ScalarProperty Name="OutrasConsideracoes" ColumnName="OutrasConsideracoes" />
+                <ScalarProperty Name="MEDataInforme" ColumnName="MEDataInforme" />
+                <ScalarProperty Name="MEDataInicio" ColumnName="MEDataInicio" />
+                <ScalarProperty Name="MEDataTermino" ColumnName="MEDataTermino" />
+                <ScalarProperty Name="MENotaTecnica" ColumnName="MENotaTecnica" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pecas">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.Pecas">
+              <MappingFragment StoreEntitySet="Pecas">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+                <ScalarProperty Name="VidaUtil" ColumnName="VidaUtil" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PecasAlteradas">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.PecasAlteradas">
+              <MappingFragment StoreEntitySet="PecasAlteradas">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ManuntecaoEmergenciaId" ColumnName="ManuntecaoEmergenciaId" />
+                <ScalarProperty Name="PecaId" ColumnName="PecaId" />
+                <ScalarProperty Name="Quantidade" ColumnName="Quantidade" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Prioridades">
+            <EntityTypeMapping TypeName="MUNDIAL2Model.Prioridades">
+              <MappingFragment StoreEntitySet="Prioridades">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

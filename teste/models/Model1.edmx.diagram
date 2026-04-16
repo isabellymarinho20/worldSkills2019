@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="4270bbbb20914f5799d9152e42a18717" Name="Diagram1">
+        <EntityTypeShape EntityType="MUNDIAL2Model.Ativos" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.DepartamentoLocalizacao" Width="1.5" PointX="3" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.Departamentos" Width="1.5" PointX="0.75" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.Empregados" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.GruposAtivo" Width="1.5" PointX="3" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.Localizacoes" Width="1.5" PointX="0.75" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.ManutencoesEmergencia" Width="1.5" PointX="7.5" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.Pecas" Width="1.5" PointX="7.5" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.PecasAlteradas" Width="1.5" PointX="9.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MUNDIAL2Model.Prioridades" Width="1.5" PointX="5.25" PointY="5.875" IsExpanded="true" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_Ativos_DepartamentoLocalizacao" ManuallyRouted="false" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_Ativos_Empregados" ManuallyRouted="false" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_Ativos_GruposAtivos" ManuallyRouted="false" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_ManutencoesEmergencia_Ativos" ManuallyRouted="false" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_DepartamentoLocalizacao_Departamentos" ManuallyRouted="false" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_DepartamentoLocalizacao_Localizacoes" ManuallyRouted="false" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_ManutencaoEmergencia_Prioridades" ManuallyRouted="false" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_PecasAlteradas_ManutencoesEmergencia" ManuallyRouted="false" />
+        <AssociationConnector Association="MUNDIAL2Model.FK_PecasAlteradas_Pecas" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
