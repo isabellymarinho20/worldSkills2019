@@ -132,6 +132,9 @@
     <Compile Include="ResponsavelForm.Designer.cs">
       <DependentUpon>ResponsavelForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="EMRequestForm.resx">
+      <DependentUpon>EMRequestForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>

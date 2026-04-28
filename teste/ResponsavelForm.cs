@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using teste.models;
+using System.Data.Entity;
 
 namespace teste
 {
@@ -61,9 +62,10 @@ namespace teste
                 "Selecione 1 ativo!".alert();
                 return;
             }
+            
             var assetSNSelecionado = dataViewAssets.SelectedRows[0].Cells[0].Value.ToString();
             var ativoSelecionado = ctx.Ativos.FirstOrDefault(b => b.AtivoNS == assetSNSelecionado);
-            
+            this.Hide();
             new EMRequestForm(ativoSelecionado).Show();
 
         }
