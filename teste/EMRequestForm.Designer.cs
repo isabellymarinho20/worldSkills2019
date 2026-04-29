@@ -37,6 +37,7 @@
             this.lblSN = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.cbxPriority = new System.Windows.Forms.ComboBox();
             this.tbxOther = new System.Windows.Forms.TextBox();
             this.tbxDescription = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
@@ -44,7 +45,6 @@
             this.label4 = new System.Windows.Forms.Label();
             this.btnSend = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
-            this.cbxPriority = new System.Windows.Forms.ComboBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
@@ -140,6 +140,15 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Request Report ";
             // 
+            // cbxPriority
+            // 
+            this.cbxPriority.FormattingEnabled = true;
+            this.cbxPriority.Location = new System.Drawing.Point(80, 28);
+            this.cbxPriority.Name = "cbxPriority";
+            this.cbxPriority.Size = new System.Drawing.Size(161, 21);
+            this.cbxPriority.TabIndex = 6;
+            this.cbxPriority.SelectedIndexChanged += new System.EventHandler(this.cbxPriority_SelectedIndexChanged);
+            // 
             // tbxOther
             // 
             this.tbxOther.Location = new System.Drawing.Point(80, 197);
@@ -204,14 +213,6 @@
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-            // 
-            // cbxPriority
-            // 
-            this.cbxPriority.FormattingEnabled = true;
-            this.cbxPriority.Location = new System.Drawing.Point(80, 28);
-            this.cbxPriority.Name = "cbxPriority";
-            this.cbxPriority.Size = new System.Drawing.Size(161, 21);
-            this.cbxPriority.TabIndex = 6;
             // 
             // EMRequestForm
             // 

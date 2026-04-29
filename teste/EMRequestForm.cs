@@ -97,27 +97,32 @@ namespace teste
 
             var ativoId = _ativoGlobal.ID;
             var novaManutencao = new ManutencoesEmergencia();
-            novaManutencao.AtivoId = ativoId;
-            novaManutencao.PrioridadeId = idSelecionado;
-            novaManutencao.DescricaoEmergencia = tbxDescription.Text;
-            novaManutencao.OutrasConsideracoes = tbxOther.Text;
+            
+            var prioridade = idSelecionado;
+            var DescricaoEmergencia = tbxDescription.Text;
+            var OutrasConsideracoes = tbxOther.Text;
 
-            ctx.ManutencoesEmergencia.Add(novaManutencao);
-            ctx.SaveChanges();
-            "Solicitacao enviada com sucesso".alert();
+            new EMDetails(_ativoGlobal, prioridade, DescricaoEmergencia, OutrasConsideracoes).Show();
+
+
 
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            var respostaSair = MessageBox.Show("Dseja realmente fechar essa guia?", "Alerta", MessageBoxButtons.YesNo);
-            if (respostaSair == DialogResult.Yes)
-            {
-                this.Close();
-            }
-            new ResponsavelForm().Show(); 
-            
-            
+            //var respostaSair = MessageBox.Show("Dseja realmente fechar essa guia?", "Alerta", MessageBoxButtons.YesNo);
+            //if (respostaSair == DialogResult.Yes)
+            //{
+            //    this.Close();
+            //}
+            //new ResponsavelForm().Show(); 
+            //new EMDetails(_ativoGlobal).Show();
+
+        }
+
+        private void cbxPriority_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

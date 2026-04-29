@@ -61,6 +61,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Dados.cs" />
+    <Compile Include="EMDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EMDetails.Designer.cs">
+      <DependentUpon>EMDetails.cs</DependentUpon>
+    </Compile>
     <Compile Include="EMRequestForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -132,6 +138,9 @@
     <Compile Include="ResponsavelForm.Designer.cs">
       <DependentUpon>ResponsavelForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="EMDetails.resx">
+      <DependentUpon>EMDetails.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="EMRequestForm.resx">
       <DependentUpon>EMRequestForm.cs</DependentUpon>
     </EmbeddedResource>
